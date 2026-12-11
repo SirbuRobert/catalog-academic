@@ -13,6 +13,9 @@ public class Student extends Persoana {
     public Student(String nume, String prenume, String CNP, String email, 
                    String nrMatricol, int anStudiu, Specializare specializare) {
         super(nume, prenume, CNP, email);
+        if (anStudiu < 1 || anStudiu > 6) {
+            throw new IllegalArgumentException("Anul de studiu trebuie sa fie intre 1 si 6!");
+        }
         this.nrMatricol = nrMatricol;
         this.anStudiu = anStudiu;
         this.specializare = specializare;
@@ -62,7 +65,7 @@ public class Student extends Persoana {
     
     @Override
     public String toString() {
-        return super.toString() + " - Student " + specializare.getNume() + 
+        return super.toString() + " - Student " + (specializare != null ? specializare.getNume() : "-") + 
                ", Anul " + anStudiu + " (Nr. " + nrMatricol + 
                (areBursa() ? ", Bursa: " + bursa + " RON" : "") + ")";
     }

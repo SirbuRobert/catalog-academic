@@ -64,7 +64,7 @@ public class CatalogService {
     
     public List<Student> getStudentiDinSpecializare(Specializare specializare) {
         return studenti.stream()
-                .filter(s -> s.getSpecializare().equals(specializare))
+                .filter(s -> Objects.equals(s.getSpecializare(), specializare))
                 .collect(Collectors.toList());
     }
     
@@ -84,7 +84,7 @@ public class CatalogService {
     
     public List<Profesor> getProfesoriDupaDepartament(String numeDepartament) {
         return profesori.stream()
-                .filter(p -> p.getDepartament().getNume().equalsIgnoreCase(numeDepartament))
+                .filter(p -> p.getDepartament() != null && p.getDepartament().getNume().equalsIgnoreCase(numeDepartament))
                 .collect(Collectors.toList());
     }
     

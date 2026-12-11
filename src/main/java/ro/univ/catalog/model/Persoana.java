@@ -8,9 +8,10 @@ package ro.univ.catalog.model;
  * @version 1.0
  */
 public abstract class Persoana implements Comparable<Persoana> {
-    protected String nume;
-    protected String prenume;
-    protected String CNP;
+    // campurile folosite la ordonare si hash sunt imutabile (cheie in TreeMap/TreeSet)
+    protected final String nume;
+    protected final String prenume;
+    protected final String CNP;
     protected String email;
     
     public Persoana(String nume, String prenume, String CNP, String email) {
@@ -25,24 +26,12 @@ public abstract class Persoana implements Comparable<Persoana> {
         return nume; 
     }
     
-    public void setNume(String nume) { 
-        this.nume = nume; 
-    }
-    
     public String getPrenume() { 
         return prenume; 
     }
     
-    public void setPrenume(String prenume) { 
-        this.prenume = prenume; 
-    }
-    
     public String getCNP() { 
         return CNP; 
-    }
-    
-    public void setCNP(String CNP) { 
-        this.CNP = CNP; 
     }
     
     public String getEmail() { 
