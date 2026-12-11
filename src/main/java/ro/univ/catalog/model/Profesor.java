@@ -46,6 +46,6 @@ public class Profesor extends Persoana {
     
     @Override
     public String toString() {
-        return grad + " " + super.toString() + " - " + departament.getNume();
+        return grad + " " + super.toString() + " - " + (departament != null ? departament.getNume() : "-");
     }
 }
